@@ -1,4 +1,3 @@
-## CloudCore service attributes
 CloudCore stores some CloudKit information in database objects, so you need so add several service attributes to your Core Data model.
 
 CloudCore identifies that service attributes by User Info keys, for each service attribute you need to create new one in Model Editor, set their type, set User Info key & value.
