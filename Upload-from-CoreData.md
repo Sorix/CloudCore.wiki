@@ -8,9 +8,12 @@ Observing is initialized by that method of CloudCore:
 static func observeCoreDataChanges(persistentContainer: NSPersistentContainer, errorDelegate: CloudCoreErrorDelegate?)
 ```
 
-All errors that were occurred during upload process will be reported to `errorDelegate` and will contain `Error` object.
-
+#### Stop observing
 You can stop observing by calling `CloudCore.removeCoreDataObserver()`.
+
+#### Errors
+
+All errors that were occurred during upload process will be reported to `errorDelegate` and will contain `Error` object.
 
 ```swift
 protocol CloudCoreErrorDelegate {
