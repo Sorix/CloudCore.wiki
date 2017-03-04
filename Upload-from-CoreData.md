@@ -10,6 +10,8 @@ static func observeCoreDataChanges(persistentContainer: NSPersistentContainer, e
 
 All errors that were occurred during upload process will be reported to `errorDelegate` and will contain `Error` object.
 
+You can stop observing by calling `CloudCore.removeCoreDataObserver()`.
+
 ```swift
 protocol CloudCoreErrorDelegate {
 	func cloudCore(saveToCloudDidFailed error: Error)
@@ -35,4 +37,3 @@ class AppDelegate: UIResponder, UIApplicationDelegate, CloudCoreErrorDelegate {
 	}
 }
 ```
-
