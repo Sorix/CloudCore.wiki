@@ -1,13 +1,15 @@
 Updated objects from Core Data can be fetched with method `CloudCore.fetchAndSave(...)` which have several implementations and use cases.
 
-### Push notification
-If application receives push notification from CloudKit, CloudCore framework may use data from that notification to make less network requests, you need to call that method inside `didReceiveRemoteNotification`: 
+## Push notification
+If application receives push notification from CloudKit, CloudCore framework extracts CloudKit database from notification to make less network requests, you need to call that method inside `didReceiveRemoteNotification`: 
 
 ```swift
 static func fetchAndSave(using userInfo: NotificationUserInfo, container: NSPersistentContainer, error: ErrorBlock?, completion: @escaping (_ fetchResult: FetchResult) -> Void)
 ```
 
 First off check if received notification is from CloudKit (so you can do your own actions if it is other notification), log errors and call completionHandler. `completion` block of `fetchAndSave` method is called always even errors were occurred.
+
+`FetchResult` enum is similar to `UIBackgroundFetchResult` and can be easily converted to it, it is useful at AppDelegate.swift.
 
 ###### Example code
 ```swift
@@ -22,23 +24,25 @@ func application(_ application: UIApplication, didReceiveRemoteNotification user
 }
 ```
 
-### Force update
-Sometimes you may want to update changed data from iCloud manually (e.g. you're on simulator and don't receive push notification, or if you want to make refresh button). You may do it with calling `fetchAndSave` method without notification's user info parameter.
+## Force update
+Sometimes you may want to update changed data from iCloud manually (e.g. you're on simulator and don't receive push notification, or if you want to make a refresh button).
 
 ```swift
-static func fetchAndSave(container: NSPersistentContainer, error: ErrorBlock?, completion: ((FetchResult) -> Void)?)
+fetchAndSave(container: NSPersistentContainer, error: ErrorBlock?, completion: (() -> Void)?)
 ```
 
-### Enumeration `FetchResult`
-Completion of all methods returns custom enum `FetchResult` which contains results of fetch operation. `FetchResult` may be easily converted to `UIBackgroundFetchResult`, that is useful at to pass it to completionHandler of background fetch requests.
+💡 You can re-download data fully (if you believe it is a sync error) if you reset tokens.
+
+## Using `Operation`
+CloudCore relies on opeations heavily so you can use it instead of methods above, you will receive control over quality of service for example.
 
 ```swift
-public enum FetchResult: UInt {
-	case newData = 0
-	case noData = 1
-	case failed = 2
+let operation = FetchAndSaveOperation(from databases: [CKDatabase], persistentContainer: NSPersistentContainer, tokens: Tokens)
+operation.errorBlock = { error in
+	print("\(error)")
 }
-
-// Example conversion to UIBackgroundFetchResult
-let uiFetchResult = fetchResult.uiBackgroundFetchResult
+operation.qualityOfService = .userInitiated
+operation.start()
 ```
+
+If database or tokens are not defined, default values will be used (all databases, CloudCore.tokens).
