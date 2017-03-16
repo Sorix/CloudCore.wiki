@@ -34,7 +34,7 @@ fetchAndSave(container: NSPersistentContainer, error: ErrorBlock?, completion: (
 💡 You can re-download data fully (if you believe it is a sync error) if you reset tokens.
 
 ## Using `Operation`
-CloudCore relies on opeations heavily so you can use it instead of methods above, you will receive control over quality of service for example.
+CloudCore relies on operations heavily so you can use it instead of methods above, you will receive control over quality of service for example.
 
 ```swift
 let operation = FetchAndSaveOperation(from databases: [CKDatabase], persistentContainer: NSPersistentContainer, tokens: Tokens)
