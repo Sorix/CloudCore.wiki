@@ -11,7 +11,7 @@ First off CloudCore try to search attributes by analyzing User Info at your mode
 * *Record Data* value is `recordData`.
 * *Record ID* value is `recordID`.
 
-![Model editor User Info](readme_userinfo.png)
+![Model editor User Info](https://cloud.githubusercontent.com/assets/5610904/24004400/52e0ff94-0a77-11e7-9dd9-e1e24a86add5.png)
 
 ### Default names
 The most simple way is to name attributes with default names because you don't need to specify User Info. Default names is configured at [[configuration struct|Configuration]], if you haven't changed them it will be `recordID` and `recordData`.
