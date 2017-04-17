@@ -28,17 +28,17 @@ func saveToUserDefaults(forKey: String = CloudCore.config.userDefaultsKeyTokens)
 ```
 
 ### Custom storage
-For both load and save methods you may specify custom User Defaults keys or you may use own storage (keychain for example is you're working as agent 007). `Tokens` is comptabile with `NSCoding` protocol and also has 2 useful methods for you to help in customization:
+For both load and save methods you may specify custom User Defaults keys or you may use own storage. `Tokens` is comptabile with `NSCoding` protocol.
 
 ```swift
-static func loadFromUserDefaults(fromKey: String = CloudCore.config.userDefaultsKeyTokens) → Tokens
+static func loadFromUserDefaults(fromKey: String = CloudCore.config.userDefaultsKeyTokens) -> Tokens
 func saveToUserDefaults(forKey: String = CloudCore.config.userDefaultsKeyTokens)
 ```
 
 ## Example
 ###### AppDelegate.swift
 ```swift
-func applicationDidEnterBackground(_ application: UIApplication) {
+func applicationWillTerminate(_ application: UIApplication) {
 	CloudCore.tokens.saveToUserDefaults()
 }
 ```
