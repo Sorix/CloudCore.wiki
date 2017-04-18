@@ -1,1 +1,1 @@
-Welcome to the CloudCore wiki!
+Moved here: http://cocoadocs.org/docsets/CloudCore/
